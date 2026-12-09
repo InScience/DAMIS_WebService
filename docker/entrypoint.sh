@@ -60,4 +60,8 @@ chmod 644 "$CGI_DIR/settings.csv" /etc/damis/damis.wsdl /etc/damis/logging.conf
 
 echo "damis-service: SOAP endpoint ${SERVICE_URL}, results ${DATA_URL}, up to ${MPI_PROCESSES} MPI processes, run limit ${MAX_RUN_TIME}s"
 
+# Apache state left by an earlier run of this container (docker restart, host reboot): with a stale
+# CGI daemon socket mod_cgid did not start and every request got 503
+rm -f /run/apache2/apache2.pid /run/apache2/socks/*
+
 exec "$@"
